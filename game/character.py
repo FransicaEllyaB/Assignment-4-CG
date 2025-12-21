@@ -151,21 +151,37 @@ class Character:
         self.animations["Walk"] = walk
         
         # WAVE
-        wave = Animation("Wave", 1.0, loop=False)
+        wave = Animation("Wave", 2.0, loop=False)
         wave.add_keyframe(Keyframe(0.0, {
-            "R_Shoulder": Vector3(0, 0, -80),
-            "R_Elbow": Vector3(0, 0, -40)
+            "R_Shoulder": Vector3(0, 0, -10),
+            "R_Elbow": Vector3(0, 0, 0)
         }))
-        wave.add_keyframe(Keyframe(0.25, {
-            "R_Shoulder": Vector3(0, 0, -100),
-            "R_Elbow": Vector3(0, 0, -90)
+        wave.add_keyframe(Keyframe(0.3, {
+            "R_Shoulder": Vector3(-20, 0, 90),
+            "R_Elbow": Vector3(0, 0, 100)
         }))
-        wave.add_keyframe(Keyframe(0.75, {
-            "R_Shoulder": Vector3(0, 0, -80),
-            "R_Elbow": Vector3(0, 0, -40)
+        wave.add_keyframe(Keyframe(0.5, {
+            "R_Shoulder": Vector3(-30, 0, 90),
+            "R_Elbow": Vector3(0, 0, 110)
         }))
-        wave.add_keyframe(Keyframe(1.0, {
-            "R_Shoulder": Vector3(0, 0, 0),
+        wave.add_keyframe(Keyframe(0.7, {
+            "R_Shoulder": Vector3(-20, 0, 90),
+            "R_Elbow": Vector3(0, 0, 100)
+        }))
+        wave.add_keyframe(Keyframe(0.9, {
+            "R_Shoulder": Vector3(-30, 0, 90),
+            "R_Elbow": Vector3(0, 0, 110)
+        }))
+        wave.add_keyframe(Keyframe(1.1, {
+            "R_Shoulder": Vector3(-20, 0, 90),
+            "R_Elbow": Vector3(0, 0, 100)
+        }))
+        wave.add_keyframe(Keyframe(1.5, {
+            "R_Shoulder": Vector3(0, 0, 40),
+            "R_Elbow": Vector3(0, 0, 20)
+        }))
+        wave.add_keyframe(Keyframe(2.0, {
+            "R_Shoulder": Vector3(0, 0, -10),
             "R_Elbow": Vector3(0, 0, 0)
         }))
         self.animations["Wave"] = wave
