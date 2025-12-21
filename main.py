@@ -106,7 +106,7 @@ def main():
         # Draw IK Target
         if character.ik_mode:
             # Draw IK Target
-            renderer.draw_point3d(camera, t, (0, 255, 0))
+            renderer.draw_point3d(camera, character.ik_target, (0, 255, 0))
             
         # UI Overlay
         state_name = character.state_machine.current_state.name if character.state_machine.current_state else "None"

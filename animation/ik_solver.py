@@ -47,12 +47,16 @@ class IKSolver:
                 the end effector itself). For example, length=2 for a hand would
                 include [Hand, Elbow, Shoulder].
         """
-        # TODO: Implement Chain Setup
-        # 1. Initialize self.chain as an empty list
-        # 2. Get the end effector joint by name (self.skeleton.get_joint)
-        # 3. Traverse up the hierarchy (parent pointers) for 'length' steps
-        # 4. Add each joint to self.chain
-        pass
+        self.chain = []
+        current = self.skeleton.get_joint(end_effector_name)
+        if not current:
+            return
+        
+        self.chain.append(current)
+        for _ in range(length):
+            if current.parent:
+                current = current.parent
+                self.chain.append(current)
 
     def solve(self, target):
         """
@@ -80,25 +84,33 @@ class IKSolver:
             calculations. This is computationally expensive but ensures accuracy.
         """
         self.target = target
+        if not self.chain:
+            return
+            
         end_effector = self.chain[0]
 
         for _ in range(self.iterations):
-            # Check distance
             self.skeleton.update()
             current_pos = end_effector.global_position
             dist = (current_pos - self.target).length()
             if dist < self.tolerance:
                 break
-
-        # TODO: Implement Gradient Descent for IK
-        # 1. Loop for self.iterations
-        # 2. Check distance between end_effector.global_position and self.target
-        #    - If distance < self.tolerance, break
-        # 3. Iterate through chain (excluding end effector):
-        #    - For each axis ('x', 'y', 'z'):
-        #      a. Sample current rotation + learning_rate
-        #      b. Update skeleton and check new distance
-        #      c. Sample current rotation - learning_rate
-        #      d. Update skeleton and check new distance
-        #      e. Apply the rotation that results in the smallest distance
-        pass
+            
+            for joint in self.chain[1:]:
+                for axis in ['x', 'y', 'z']:
+                    current_rot = getattr(joint.rotation, axis)
+                    
+                    setattr(joint.rotation, axis, current_rot + self.learning_rate)
+                    self.skeleton.update()
+                    dist_pos = (end_effector.global_position - self.target).length()
+                    
+                    setattr(joint.rotation, axis, current_rot - self.learning_rate)
+                    self.skeleton.update()
+                    dist_neg = (end_effector.global_position - self.target).length()
+                    
+                    if dist_pos < dist_neg:
+                        setattr(joint.rotation, axis, current_rot + self.learning_rate)
+                    elif dist_neg < dist:
+                        setattr(joint.rotation, axis, current_rot - self.learning_rate)
+                    else:
+                        setattr(joint.rotation, axis, current_rot)

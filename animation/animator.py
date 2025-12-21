@@ -67,18 +67,19 @@ class Animator:
         if not keyframes:
             return
 
-        # TODO: Implement Animation Playback Logic
-        # 1. Find the current keyframes (k1, k2) based on self.current_time
-        #    - Iterate through self.current_animation.keyframes
-        #    - Find i such that keyframes[i].time <= current_time <= keyframes[i+1].time
-        # 2. Calculate interpolation factor t (0.0 to 1.0)
-        #    - t = (current_time - k1.time) / (k2.time - k1.time)
-        
-        # Placeholder values to prevent crash before implementation
-        k1 = keyframes[0]
-        k2 = keyframes[-1]
-        t = 0.0
         idx = 0
+        for i in range(len(keyframes) - 1):
+            if keyframes[i].time <= self.current_time <= keyframes[i + 1].time:
+                idx = i
+                break
+        
+        k1 = keyframes[idx]
+        k2 = keyframes[idx + 1] if idx + 1 < len(keyframes) else keyframes[0]
+        
+        if k2.time != k1.time:
+            t = (self.current_time - k1.time) / (k2.time - k1.time)
+        else:
+            t = 0.0
         
         # Interpolate
         prev_k = keyframes[idx - 1] if idx > 0 else keyframes[-1]
